@@ -30,10 +30,10 @@ const MODE_TEXT: Record<BackendMode, { icon: string; title: string; text: string
     title: 'Pelayan Komik Lab',
     text: 'Komik dijana oleh pelayan. Masukkan kunci di bawah untuk guna kunci anda sendiri.',
   },
-  demo: {
-    icon: '🎭',
-    title: 'Mod demo',
-    text: 'Tiada kunci API — app menggunakan cerita dan lukisan contoh.',
+  free: {
+    icon: '🆓',
+    title: 'Mod percuma',
+    text: 'Tiada kunci API — cerita ditulis oleh AI percuma (Pollinations) dan gambar oleh Pollinations. Masukkan kunci Anthropic untuk cerita yang lebih baik oleh Claude.',
   },
 };
 
@@ -58,7 +58,7 @@ export default function SettingsScreen() {
         <KeyField
           name="anthropicKey"
           title="Kunci API Anthropic"
-          hint="Wajib untuk komik sebenar. Claude menulis cerita dan (jika dipilih) melukis panel SVG."
+          hint="Pilihan. Claude menulis cerita yang lebih baik dan (jika dipilih) melukis panel SVG. Tanpa kunci, cerita ditulis oleh AI percuma."
           placeholder="sk-ant-..."
           link={{
             label: 'Dapatkan kunci di console.anthropic.com',
@@ -80,10 +80,22 @@ export default function SettingsScreen() {
           settings={settings}
         />
 
+        <KeyField
+          name="pollinationsKey"
+          title="Kunci Pollinations (percuma)"
+          hint="Pilihan. Hanya jika penulis cerita percuma minta kunci atau selalu sibuk. Kunci ini percuma."
+          placeholder="sk_..."
+          link={{
+            label: 'Dapatkan kunci percuma di enter.pollinations.ai',
+            url: 'https://enter.pollinations.ai',
+          }}
+          settings={settings}
+        />
+
         <View style={styles.block}>
           <Notice tone="info">
             🔒 Kunci disimpan dengan selamat dalam telefon ini sahaja dan hanya dihantar terus kepada
-            Anthropic / OpenAI. Setiap komik menggunakan kredit akaun API anda.
+            Anthropic / OpenAI / Pollinations. Kunci Anthropic dan OpenAI menggunakan kredit akaun API anda.
           </Notice>
         </View>
 

@@ -56,15 +56,21 @@ Build mengambil masa lebih kurang **10–20 minit**. Bila siap, EAS beri **pauta
 2. Buka fail itu. Jika diminta, benarkan **"Pasang apl tidak diketahui"** untuk pelayar / pengurus fail anda.
 3. Buka **Komik Lab**.
 
-### 4. Masukkan kunci API
+### 4. Masukkan kunci API (pilihan)
+
+App boleh terus digunakan **tanpa sebarang kunci** dalam **mod percuma**: cerita ditulis oleh AI percuma (Pollinations)
+dan gambar dilukis oleh Pollinations. Kunci Anthropic hanya perlu untuk cerita yang lebih baik oleh Claude.
 
 1. Dapatkan kunci API Anthropic di <https://console.anthropic.com/settings/keys> (akaun perlu ada kredit).
 2. Dalam app, ketik **⚙️** di laman utama → **Kunci API Anthropic** → tampal kunci → **Simpan**.
    App akan menguji kunci itu dahulu.
 3. (Pilihan) Masukkan kunci OpenAI jika mahu guna penjana gambar OpenAI.
+4. (Pilihan) Jika penulis cerita percuma minta kunci atau selalu sibuk, dapatkan **kunci Pollinations percuma** di
+   <https://enter.pollinations.ai> dan masukkan dalam **Kunci Pollinations (percuma)**.
 
 Kunci disimpan dengan selamat dalam telefon (Android Keystore) dan hanya dihantar terus kepada Anthropic / OpenAI.
-**Tiada pelayan diperlukan.** Tanpa kunci, app berjalan dalam **mod demo** (cerita & lukisan contoh).
+**Tiada pelayan diperlukan.** Tanpa kunci, app berjalan dalam **mod percuma** (cerita oleh AI percuma Pollinations).
+AI percuma kadang-kadang perlahan atau sibuk, dan cerita kurang kemas berbanding Claude.
 
 > 💡 Tiada komputer? Expo juga boleh bina dari GitHub terus melalui laman expo.dev (bahagian *GitHub* dalam projek),
 > tetapi projek EAS perlu dicipta dahulu (langkah `eas init` / build pertama di atas).
@@ -95,9 +101,9 @@ App boleh menjana komik dalam tiga mod (lihat skrin ⚙️ Tetapan):
 | --- | --- | --- |
 | 📱 **Kunci dalam telefon** | Kunci Anthropic disimpan dalam Tetapan | Telefon terus memanggil Claude / OpenAI / Pollinations |
 | 🖥️ **Pelayan** | Mod pembangunan (`npm start`) atau build dengan `EXPO_PUBLIC_API_URL` | Telefon memanggil API routes Expo; kunci di pelayan |
-| 🎭 **Demo** | Tiada kunci dan tiada pelayan | Cerita dan lukisan contoh terbina dalam |
+| 🆓 **Percuma** | Tiada kunci dan tiada pelayan | Cerita oleh AI teks percuma Pollinations, gambar oleh Pollinations (Claude SVG guna lukisan contoh) |
 
-Logik penjanaan (prompt Claude, penjana gambar, demo, pembersihan skrip) berada dalam `src/core/` dan dikongsi oleh
+Logik penjanaan (prompt Claude, penulis cerita percuma, penjana gambar, demo, pembersihan skrip) berada dalam `src/core/` dan dikongsi oleh
 telefon dan pelayan.
 
 ## Pembangunan

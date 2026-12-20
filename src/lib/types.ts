@@ -118,6 +118,8 @@ export interface StatusResponseBody {
   openai: boolean;
   pollinations: boolean;
   demo: boolean;
+  /** No Anthropic key: scripts come from the free Pollinations text model. */
+  free?: boolean;
   model: string;
 }
 

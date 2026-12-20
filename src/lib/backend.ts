@@ -15,16 +15,17 @@ import type {
  * Where comics are generated:
  * - device: the user's own API key saved in Settings (works in the installed app, no server)
  * - server: Expo API routes (development, or a deployed server via EXPO_PUBLIC_API_URL)
- * - demo:   no key and no server — built-in sample story and drawings
+ * - free:   no key and no server — the story is written by a free AI (Pollinations),
+ *           images by Pollinations; Claude SVG falls back to sample drawings
  */
-export type BackendMode = 'device' | 'server' | 'demo';
+export type BackendMode = 'device' | 'server' | 'free';
 
 const SERVER_CONFIGURED = Boolean(process.env.EXPO_PUBLIC_API_URL) || __DEV__;
 
 export function backendMode(settings: Settings = getSettings()): BackendMode {
   if (settings.anthropicKey) return 'device';
   if (SERVER_CONFIGURED) return 'server';
-  return 'demo';
+  return 'free';
 }
 
 export function generateScriptVia(req: ComicRequest): Promise<ScriptResponseBody> {
@@ -41,6 +42,8 @@ export interface BackendStatus {
   mode: BackendMode;
   /** Comics will use the sample story instead of Claude. */
   demo: boolean;
+  /** The story is written by the free Pollinations model instead of Claude. */
+  free: boolean;
   /** The OpenAI image provider can be used. */
   openai: boolean;
 }
@@ -75,12 +78,12 @@ export function useBackendStatus(): { status: BackendStatus | null; error: strin
 
   if (mode === 'server') {
     return {
-      status: server ? { mode, demo: server.demo, openai: server.openai } : null,
+      status: server ? { mode, demo: server.demo, free: Boolean(server.free), openai: server.openai } : null,
       error,
     };
   }
   return {
-    status: { mode, demo: mode === 'demo', openai: Boolean(settings.openaiKey) },
+    status: { mode, demo: false, free: mode === 'free', openai: Boolean(settings.openaiKey) },
     error: null,
   };
 }

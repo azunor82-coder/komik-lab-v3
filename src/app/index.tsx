@@ -59,12 +59,12 @@ export default function HomeScreen() {
             <View style={styles.notice}>
               <Notice tone="error">Pelayan tidak dapat dihubungi: {error}</Notice>
             </View>
-          ) : status?.demo ? (
+          ) : status?.demo || status?.free ? (
             <View style={styles.notice}>
-              <Notice tone="warn">
-                {status.mode === 'server'
-                  ? 'Mod demo: pelayan belum ada ANTHROPIC_API_KEY, jadi cerita adalah contoh tetap.'
-                  : 'Mod demo: masukkan kunci API Anthropic anda dalam Tetapan untuk komik sebenar daripada idea anda.'}
+              <Notice tone={status.demo ? 'warn' : 'info'}>
+                {status.demo
+                  ? 'Mod demo: pelayan dipaksa guna cerita contoh (DEMO_MODE=1).'
+                  : 'Mod percuma: cerita ditulis oleh AI percuma, tanpa kunci. Masukkan kunci API Anthropic dalam Tetapan untuk cerita yang lebih baik oleh Claude.'}
               </Notice>
               <ComicButton
                 size="sm"

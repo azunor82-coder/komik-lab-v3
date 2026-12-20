@@ -17,7 +17,7 @@ export const DEFAULT_CLAUDE_MODEL = 'claude-opus-5-5';
 // re-runs the request on Anthropic's recommended fallback model.
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
-const SCRIPT_SYSTEM = `You are an award-winning comic writer and storyboard artist.
+export const SCRIPT_SYSTEM = `You are an award-winning comic writer and storyboard artist.
 You turn a short idea into a complete, self-contained short comic that will be drawn panel by panel by an image-generation model and then lettered by software (speech bubbles, captions and sound effects are added on top of the images later).
 
 Writing rules:
@@ -35,7 +35,7 @@ Visual rules (for the image model):
 - Put each speech bubble on the same side as its speaker in the image (speaker on the left -> "top-left", on the right -> "top-right", centred -> "top"). Prefer top positions; use bottom positions only when the top is crowded.
 - Mark 1 or 2 panels as "wide" (establishing shot or climax); all others false. For 4 panels use at most 1 wide panel.`;
 
-function scriptUserPrompt(req: ComicRequest): string {
+export function scriptUserPrompt(req: ComicRequest): string {
   const language = req.language === 'ms' ? 'Bahasa Melayu' : 'English';
   return `Create a comic script.
 

@@ -19,6 +19,11 @@ export function hasOpenAIKey(): boolean {
 }
 
 /** Demo mode: no Anthropic credentials, or explicitly forced with DEMO_MODE=1. */
+/** No Anthropic key and demo not forced: scripts come from the free Pollinations text model. */
+export function isFreeWriter(): boolean {
+  return process.env.DEMO_MODE !== '1' && !hasAnthropicKey();
+}
+
 export function isDemoMode(): boolean {
   return process.env.DEMO_MODE === '1' || !hasAnthropicKey();
 }

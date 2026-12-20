@@ -130,8 +130,18 @@ export default function CreateScreen() {
           <View style={styles.notice}>
             <Notice tone="warn">
               Mod demo aktif — skrip akan menggunakan cerita contoh
-              {provider === 'claude-svg' ? ' dan lukisan contoh' : ''}. Masukkan kunci API Anthropic dalam
-              Tetapan untuk cerita sebenar.
+              {provider === 'claude-svg' ? ' dan lukisan contoh' : ''}.
+            </Notice>
+          </View>
+        ) : status?.free ? (
+          <View style={styles.notice}>
+            <Notice tone={provider === 'pollinations' ? 'info' : 'warn'}>
+              Mod percuma — cerita ditulis oleh AI percuma.
+              {provider === 'claude-svg'
+                ? ' Claude Lukis SVG perlukan kunci Anthropic, jadi lukisan contoh akan digunakan. Pilih Pollinations untuk gambar percuma.'
+                : provider === 'openai'
+                  ? ' OpenAI Image perlukan kunci OpenAI. Pilih Pollinations untuk gambar percuma.'
+                  : ' Gambar oleh Pollinations, juga percuma.'}
             </Notice>
           </View>
         ) : null}

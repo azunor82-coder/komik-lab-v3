@@ -2,8 +2,9 @@ import Anthropic from '@anthropic-ai/sdk';
 import { Platform } from 'react-native';
 
 import { DEFAULT_CLAUDE_MODEL, drawPanelSvg, generateScript } from '@/core/claude';
-import { demoPanelSvg, demoScript } from '@/core/demo';
+import { demoPanelSvg } from '@/core/demo';
 import { describeError, UserFacingError } from '@/core/errors';
+import { generateScriptFree } from '@/core/free-writer';
 import { openaiImage, pollinationsUrl, svgCanvasSize } from '@/core/images';
 import { normalizeScript } from '@/core/normalize';
 
@@ -18,7 +19,8 @@ import type {
 } from './types';
 
 // On-device mode: the phone talks to Anthropic / OpenAI / Pollinations directly
-// using the keys saved in Settings, so no server is needed.
+// using the keys saved in Settings, so no server is needed. Without an Anthropic
+// key the story is written by the free Pollinations text model.
 
 let cached: { key: string; client: Anthropic } | null = null;
 
@@ -48,7 +50,13 @@ async function friendly<T>(work: () => Promise<T>): Promise<T> {
 export function localScript(req: ComicRequest, settings: Settings): Promise<ScriptResponseBody> {
   return friendly(async () => {
     if (!settings.anthropicKey) {
-      return { script: normalizeScript(demoScript(req), req.panelCount), demo: true };
+      return {
+        script: normalizeScript(
+          await generateScriptFree(req, { apiKey: settings.pollinationsKey ?? undefined }),
+          req.panelCount
+        ),
+        demo: false,
+      };
     }
     const raw = await generateScript(anthropic(settings.anthropicKey), DEFAULT_CLAUDE_MODEL, req);
     return { script: normalizeScript(raw, req.panelCount), demo: false };
